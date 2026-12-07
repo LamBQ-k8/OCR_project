@@ -1,0 +1,15 @@
+easyocr
+paddlepaddle
+paddleocr
+gliner
+opencv-python
+matplotlib
+jiwer
+pandas
+tabulate
+pillow-heif
+openpyxl
+fastapi
+uvicorn
+python-multipart
+python-dotenv

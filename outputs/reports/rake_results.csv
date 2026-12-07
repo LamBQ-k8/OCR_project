@@ -1,0 +1,31 @@
+﻿file_name,target_keywords,rake_output,tp,fp,fn,recall,precision,f1,model_hit,latency_ms
+Ảnh 1.txt,DAIKIN | FTKS35GVMV/RKS35GVMV,daikin xuất xứ | 300 btu | tcvn7830 | h | ftks35gvmv,0,5,2,0.0000,0.0000,0.0000,0,104.30
+Ảnh 2.txt,SENKO | DCN1807,dcn1807 công suất | ³/ min | tcvn 7827 | 45 | 110,0,5,2,0.0000,0.0000,0.0000,0,0.24
+Ảnh 3.txt,HITACHI | R-FW690PGV7,hitachi xuất xứ | fw690pgv7 dung tích | 442 kwh | 2016 tcvn7829 | tcvn7828,0,5,2,0.0000,0.0000,0.0000,0,0.31
+Ảnh 4.txt,SONY | KDL-43W750E,giờ làm việc | thứ 7 | thứ 6 | thứ 2 | chủ nhật,0,5,2,0.0000,0.0000,0.0000,0,4.23
+Ảnh 5.txt,SENKO | LTS106A,lts106a công suất | ³/ min | tcvn 7827 | 61 | 31,0,5,2,0.0000,0.0000,0.0000,0,0.32
+Ảnh 6.txt,AQUA | AQS-FED3501R(W)-VN | FLOOR FAN,50w blade size | aqua aqs | fed3501r,0,3,3,0.0000,0.0000,0.0000,0,0.22
+Ảnh 7.txt,AKiFan | T43 | QUẠT TREO,đường kính cánh | hồ chí minh | 5407 5718 website | 2015 quạt treo | bình trị đông,0,5,3,0.0000,0.0000,0.0000,0,1.80
+Ảnh 8.txt,SHRAP | SH-86 | ELECTRIC KETTLE,86 voltage | 50hz capacity | 2l power | sh | 3,0,5,3,0.0000,0.0000,0.0000,0,0.21
+Ảnh 9.txt,SHRAP | SH-86 | ELECTRIC KETTLE,86 voltage | 50hz capacity | 2l power | sh | 3,0,5,3,0.0000,0.0000,0.0000,0,0.19
+Ảnh 10.txt,BESUTO | BST-318 | NỒI CƠM ĐIỆN,700w điện áp | 700w dung tích | 318 công suất | tcvn 8252 | ecn 008c,0,5,3,0.0000,0.0000,0.0000,0,0.37
+Ảnh 11.txt,PHILIPS | GC1430,bc philips nl9206ad | china philips | 60hz made | 1700w 220 | 50,0,5,2,0.0000,0.0000,0.0000,0,0.20
+Ảnh 12.txt,M27-5 | WIFI,8593 wifi key | 5 wifi ssid | 1234567890 web ip | 8000mah imei | 1 user,0,5,2,0.0000,0.0000,0.0000,0,0.29
+Ảnh 13.txt,TOSHIBA | GR-RT395WE-PMV,pmv dung tích | xuất xứ | tcvn 7828 | rt395we | gr,0,5,2,0.0000,0.0000,0.0000,0,0.38
+Ảnh 14.txt,SAMSUNG | WD12DB7B85GB,samsung xuất xứ | tcvn 8526 | 7 wh | 13 | 12,0,5,2,0.0000,0.0000,0.0000,0,0.25
+Ảnh 15.txt,AKINO | TH-T1C12INVFA | TH-T1H12INVFA,t1h12invfa công suất | cspf ): 4 | akino xuất xứ | tcvn 7830 | 000 btu,0,5,3,0.0000,0.0000,0.0000,0,0.31
+Ảnh 16.txt,DAIKIN | ATKC25TVMV/ARKC25TVMV,daikin xuất xứ | 500 btu | tcvn7830 | h | atkc25tvmv,0,5,2,0.0000,0.0000,0.0000,0,0.27
+Ảnh 17.txt,PANASONIC | NH-B2SV8,panasonic xuất xứ | 2013 tcvn7829 | tcvn7828 | nh | 1,0,5,2,0.0000,0.0000,0.0000,0,0.23
+Ảnh 18.txt,AKINO | TH-T1C12INVFA | TH-T1H12INVFA,t1h12invfa công suất | cspf ): 4 | akino xuất xứ | tcvn 7830 | 000 btu,0,5,3,0.0000,0.0000,0.0000,0,0.33
+Ảnh 19.txt,DAIKIN | FTKV50NVMV/RKV50NVMV,rkv50nvmv công suất | daikin xuất xứ | cspf ): 6 | tiêu chuẩn | 700 btu,0,5,2,0.0000,0.0000,0.0000,0,0.33
+Ảnh 20.txt,TOSHIBA | GR-TG41VPDZ,toshiba xuất xứ | tg41vpdz dung tích | tcvn 7828 | 302 kwh | gr,0,5,2,0.0000,0.0000,0.0000,0,0.30
+Ảnh 21.txt,SENKO | TC1626,tc1626 công suất | ³/ min | tcvn 7827 | 64 | 45,0,5,2,0.0000,0.0000,0.0000,0,0.28
+Ảnh 22.txt,PANASONIC | NR-BA229,panasonic xuất xứ | 2016 tcvn 7829 | tcvn 7828 | 350 kwh | nr,0,5,2,0.0000,0.0000,0.0000,0,0.30
+Ảnh 23.txt,SUNHOUSE | SHD1351W | ẤM SIÊU TỐC,ô chợ dừa | xã kiều phú | shd1351w điện áp | instruction manual enclosed | 1800 6680 model,0,5,3,0.0000,0.0000,0.0000,0,1.02
+Ảnh 24.txt,Aidi | ST - 09N | Ấm điện siêu tốc,50hz dung tích | 450w điện áp | 09n công suất | 11 tcvn | vietnam,0,5,3,0.0000,0.0000,0.0000,0,0.18
+Ảnh 25.txt,AQUA | AQR-T239FA,t239fa dung tích | 2016 tcvn 7829 | tcvn 7828 | 301 kwh | aqr,0,5,2,0.0000,0.0000,0.0000,0,0.31
+Ảnh 26.txt,TOSHIBA | F-LSA20(H)VN,tvcp xuất xứ | tcvn 7826 | lsa20 | h | f,0,5,2,0.0000,0.0000,0.0000,0,0.21
+Ảnh 27.txt,DAIKIN | ATKF35XVMV/ARKF35XVMV,daikin xuất xứ | tcvn7830 | h | atkf35xvmv | 60kw,0,5,2,0.0000,0.0000,0.0000,0,0.17
+Ảnh 28.txt,TOSHIBA | TW-BL95A4V,xuất xứ | tcvn 8526 | 6 wh | tw | 9,0,5,2,0.0000,0.0000,0.0000,0,0.38
+Ảnh 29.txt,SUNHOUSE | SHD8267 | NỒI CƠM ĐIỆN,shd8267 điện áp | sh xuất xứ | tccs 3602 | 1800 6680 | 2025,0,5,3,0.0000,0.0000,0.0000,0,0.27
+Ảnh 30.txt,SUNHOUSE | SHD6015 | BẾP HỒNG NGOẠI CẢM ỨNG,shd6015 điện áp | trung quốc tccs | tccs 105 | 2019 | 2,0,5,3,0.0000,0.0000,0.0000,0,0.24

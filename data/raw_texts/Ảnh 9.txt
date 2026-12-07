@@ -1,0 +1,5 @@
+SHRAP ELECTRIC KETTLE
+Model: SH-86
+Voltage: 220V~ 50Hz
+Capacity: 3.2L
+Power: 1500W

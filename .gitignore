@@ -1,0 +1,19 @@
+# Môi trường ảo Python (rất nặng, không đưa lên GitHub)
+.venv/
+venv/
+env/
+
+# File chứa API Key bí mật (TUYỆT ĐỐI không đẩy lên GitHub)
+.env
+
+# Cache & file tạm Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Dữ liệu log/output tạm sinh ra khi chạy web local
+outputs/web_runs/
+
+# File hệ thống Windows/macOS
+Thumbs.db
+.DS_Store
