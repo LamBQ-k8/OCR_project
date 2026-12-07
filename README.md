@@ -1,166 +1,108 @@
-# OCR Electronics Specs – Đồ Án Thử Nghiệm & Đánh Giá EasyOCR
+# 🔍 OCR Electronics Specs – Tra Cứu Thông Tin Sản Phẩm Điện Tử
 
 > **Môn học:** Nhập môn Công nghệ Thông tin  
-> **Trọng tâm:** Nhận diện chữ trên ảnh thông số kỹ thuật thiết bị điện tử bằng EasyOCR  
+> **Pipeline chính thức:** Upload Ảnh → **PaddleOCR** → **GLiNER** → **Google Search API (Serper.dev)**  
+
+Ứng dụng nhận diện thông số kỹ thuật từ ảnh chụp tem nhãn thiết bị điện tử (tủ lạnh, máy lạnh, quạt, nồi cơm điện, ấm siêu tốc, TV…), trích xuất tự động **Thương hiệu & Mã sản phẩm**, sau đó tìm kiếm và trả về đường dẫn thông tin sản phẩm trên Google thông qua giao diện **Web Local**.
+
+---
+
+## 📊 Kết Quả Thực Nghiệm Lựa Chọn Công Cụ
+
+### 1. So sánh 5 công cụ OCR (trên 30 ảnh thực tế, thang 30 điểm)
+| Xếp hạng | Công cụ | Điểm (/30) | Accuracy |
+| :---: | :--- | :---: | :---: |
+| **1** | **PaddleOCR** *(Được chọn)* | `24.375` | **81.25%** |
+| 2 | EasyOCR | `9.7` | 32.33% |
+| 3 | docTR OCR | `8.05` | 26.83% |
+| 4 | VietOCR | `2.925` | 9.75% |
+| 5 | Tesseract OCR | `0.95` | 3.17% |
+
+### 2. So sánh 5 công cụ Keyword Extractor (trên 30 văn bản chuẩn, thang 100 điểm)
+| Xếp hạng | Công cụ | Recall | Precision | Model Hit | **Tổng điểm** |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| **1** | **GLiNER** *(Được chọn)* | **68.33%** | **68.61%** | **76.67%** (`23/30`) | **`68.10`** |
+| 2 | spaCy + PyTextRank | 5.00% | 2.67% | 0.00% (`0/30`) | `13.11` |
+| 3 | YAKE! | 2.22% | 1.33% | 0.00% (`0/30`) | `11.44` |
+| 4 | RAKE | 0.00% | 0.00% | 0.00% (`0/30`) | `10.00` |
+| 5 | KeyBERT | 5.00% | 2.00% | 0.00% (`0/30`) | `8.82` |
 
 ---
 
 ## 📁 Cấu Trúc Dự Án
 
-```
+```text
 OCR_Electronics_Specs/
 ├── data/
-│   ├── raw_images/          ← Chép 30 ảnh thông số kỹ thuật vào đây
-│   └── ground_truth.csv     ← Đáp án chuẩn (tự sinh + điền tay)
+│   ├── raw_images/                 # 30 ảnh tem thông số thiết bị điện tử
+│   ├── raw_texts/                  # 30 file text chuẩn (Ảnh 1.txt -> Ảnh 30.txt)
+│   ├── ground_truth.csv            # Ground truth cho OCR
+│   └── keyword_ground_truth.csv    # Ground truth cho Keyword Extractor
 ├── outputs/
-│   ├── annotated_images/    ← Ảnh đã vẽ bounding box kết quả OCR
-│   └── reports/
-│       ├── easyocr_predictions.csv   ← Kết quả nhận diện từng ảnh
-│       └── benchmark_report.md       ← Báo cáo chấm điểm tổng hợp
+│   ├── annotated_images/           # Ảnh vẽ bounding box (EasyOCR)
+│   ├── annotated_images_paddle/    # Ảnh vẽ bounding box (PaddleOCR)
+│   └── reports/                    # Báo cáo CSV, HTML, biểu đồ PNG & ghi chú thang đo
 ├── src/
-│   ├── prepare_data.py      ← Quét ảnh, sinh file ground_truth mẫu
-│   ├── run_easyocr.py       ← Chạy EasyOCR, vẽ bbox, xuất CSV
-│   └── evaluate.py          ← Chấm điểm theo thang 100 và xuất báo cáo .md
+│   ├── convert_heic.py             # Chuyển đổi ảnh .HEIC (iPhone) sang .JPG
+│   ├── prepare_data.py             # Quét ảnh & tạo ground_truth.csv mẫu
+│   ├── run_easyocr.py              # Chạy thử nghiệm EasyOCR
+│   ├── run_paddleocr.py            # Chạy PaddleOCR trên tập ảnh
+│   ├── evaluate.py                 # Đánh giá OCR (CER, WER, Latency)
+│   ├── benchmark_yake.py           # Benchmark YAKE!
+│   ├── benchmark_keybert.py        # Benchmark KeyBERT
+│   ├── benchmark_rake.py           # Benchmark RAKE
+│   ├── benchmark_gliner.py         # Benchmark GLiNER
+│   ├── benchmark_pytextrank.py     # Benchmark spaCy + PyTextRank
+│   ├── plot_ocr_comparison.py      # Vẽ biểu đồ so sánh 5 OCR
+│   ├── plot_keyword_comparison.py  # Vẽ biểu đồ so sánh 5 Keyword Extractor
+│   └── web_app.py                  # Backend FastAPI cho Web Local
+├── web/
+│   └── index.html                  # Giao diện Web tối giản (upload & preview ảnh)
+├── .env.example                    # Mẫu cấu hình API Key
+├── .gitignore
+├── HOW_TO_RUN_WEB.md               # Hướng dẫn chi tiết chạy Web Local
 ├── requirements.txt
 └── README.md
 ```
 
 ---
 
-## ⚡ Hướng Dẫn Chạy Nhanh
+## 🚀 Hướng Dẫn Cài Đặt & Chạy Web Local
 
-### Bước 0 – Chuẩn bị môi trường (chạy 1 lần duy nhất)
-
+### Bước 1: Clone repo & cài đặt môi trường (Python 3.11 khuyến nghị)
 ```powershell
-cd D:\2026_HK_1\NMCNTT\OCR_Electronics_Specs
+git clone <URL_REPO_CUA_BAN>
+cd OCR_Electronics_Specs
 
-# Tạo môi trường ảo (Python từ MSYS2 / python.org đều được)
-C:\msys64\ucrt64\bin\python.exe -m venv .venv
-# HOẶC nếu bạn cài Python từ python.org và có trong PATH:
-# python -m venv .venv
-
-# Kích hoạt môi trường ảo (PowerShell)
-.venv\bin\Activate.ps1
-# HOẶC nếu dùng python.org (Scripts thay vì bin):
-# .venv\Scripts\Activate.ps1
-
-# Cài thư viện
-pip install -r requirements.txt
-# HOẶC gọi trực tiếp:
-# .venv\bin\pip.exe install -r requirements.txt
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-> **Lưu ý:** Lần đầu chạy EasyOCR sẽ tự tải model (~500 MB). Cần có kết nối internet.
+### Bước 2: Cấu hình Google Search API Key (Serper.dev – Miễn phí)
+1. Đăng ký tài khoản miễn phí (2,500 lượt tìm kiếm) tại **https://serper.dev/** và lấy API Key.
+2. Tạo file `.env` từ `.env.example` và điền key vào:
+   ```env
+   SERPER_API_KEY=your_serper_api_key_here
+   ```
+
+### Bước 3: Khởi chạy Web App
+```powershell
+.venv\Scripts\python.exe -m uvicorn src.web_app:app --host 127.0.0.1 --port 8000
+```
+Chờ server nạp xong `PaddleOCR` và `GLiNER`, mở trình duyệt truy cập **`http://127.0.0.1:8000`**, tải ảnh lên và bấm **Tra cứu sản phẩm**.
 
 ---
 
-### Bước 1 – Chép ảnh & sinh file ground truth mẫu
-
-1. Chép 30 ảnh thông số kỹ thuật (`.jpg`, `.png`, `.jpeg`, `.webp`) vào:  
-   `data/raw_images/`
-
-2. Chạy script sinh file mẫu:
+## 🛠️ Chạy Lại Các Script Thực Nghiệm (Tùy Chọn)
 
 ```powershell
-python src/prepare_data.py
+# Chạy PaddleOCR trên 30 ảnh
+.venv\Scripts\python.exe src\run_paddleocr.py
+
+# Chạy benchmark GLiNER trên 30 file raw text
+.venv\Scripts\python.exe src\benchmark_gliner.py
+
+# Vẽ lại biểu đồ so sánh
+.venv\Scripts\python.exe src\plot_ocr_comparison.py
+.venv\Scripts\python.exe src\plot_keyword_comparison.py
 ```
-
-3. Mở file `data/ground_truth.csv` và điền:
-   - Cột `category`: loại thiết bị (CPU, GPU, RAM, SSD, Monitor…)
-   - Cột `ground_truth_text`: toàn bộ văn bản chuẩn trong ảnh
-
----
-
-### Bước 2 – Chạy nhận diện EasyOCR
-
-```powershell
-python src/run_easyocr.py
-```
-
-**Tham số tuỳ chọn:**
-```powershell
-# Chỉ định thư mục ảnh khác
-python src/run_easyocr.py --image_dir path/to/images
-
-# Chỉ nhận diện tiếng Anh
-python src/run_easyocr.py --lang en
-```
-
-**Đầu ra:**
-- Ảnh chú thích: `outputs/annotated_images/annotated_<tên_ảnh>`
-- Kết quả CSV: `outputs/reports/easyocr_predictions.csv`
-
----
-
-### Bước 3 – Chấm điểm & xuất báo cáo
-
-```powershell
-python src/evaluate.py
-```
-
-**Tham số tuỳ chọn:**
-```powershell
-# Điều chỉnh điểm Detection Recall (đánh giá thủ công, 0–10)
-python src/evaluate.py --detection_score 9
-
-# Điều chỉnh điểm Deploy & Chi phí (0–10)
-python src/evaluate.py --deploy_score 10
-
-# Dùng file dự đoán của công cụ OCR khác
-python src/evaluate.py --pred outputs/reports/other_tool_predictions.csv --tool "Tesseract"
-```
-
-**Đầu ra:** `outputs/reports/benchmark_report.md`
-
----
-
-## 📊 Thang Chấm Điểm (100 Điểm)
-
-| # | Tiêu chí | Trọng số | Điểm /10 | Điểm thành phần |
-|---|----------|----------|----------|----------------|
-| 1 | CER – Character Error Rate | 40% | ≤2%→10 / ≤5%→8 / ≤10%→6 / ≤20%→4 / >20%→2 | ×4.0 |
-| 2 | WER – Word Error Rate | 20% | ≤5%→10 / ≤12%→8 / ≤25%→6 / >25%→4 | ×2.0 |
-| 3 | Detection Recall (thủ công) | 15% | 0–10 (nhập tay) | ×1.5 |
-| 4 | Latency (s/ảnh) | 15% | <0.3s→10 / <1.0s→8 / <2.5s→6 / >2.5s→4 | ×1.5 |
-| 5 | Deploy & Chi phí (thủ công) | 10% | EasyOCR miễn phí, offline → 10 | ×1.0 |
-
-**Công thức:** `Tổng = (CER×4.0) + (WER×2.0) + (Det×1.5) + (Lat×1.5) + (Deploy×1.0)`
-
----
-
-## 📋 Format File CSV Dự Đoán (để so sánh nhiều công cụ)
-
-Nếu muốn chấm điểm công cụ OCR khác (Tesseract, PaddleOCR…), chuẩn bị file CSV theo format:
-
-```
-image_name, region_text, confidence, latency_s, full_text
-img001.jpg, "Intel Core i9", 0.9823, 1.2345, "Intel Core i9-13900K 3.0GHz..."
-...
-```
-
-Chạy:
-```powershell
-python src/evaluate.py --pred outputs/reports/other_predictions.csv --tool "TênCôngCụ"
-```
-
----
-
-## 🛠️ Yêu Cầu Hệ Thống
-
-- Python ≥ 3.9
-- RAM ≥ 4 GB (8 GB khuyến nghị)
-- GPU CUDA (tuỳ chọn, tăng tốc ~5–10×)
-- Kết nối internet (lần đầu tải model EasyOCR)
-
----
-
-## 📦 Thư Viện Sử Dụng
-
-| Thư viện | Mục đích |
-|----------|----------|
-| `easyocr` | Nhận diện chữ chính |
-| `opencv-python` | Đọc ảnh, vẽ bounding box |
-| `matplotlib` | Hiển thị ảnh (nếu cần) |
-| `jiwer` | Tính CER và WER |
-| `pandas` | Xử lý dữ liệu CSV |
-| `tabulate` | Định dạng bảng Markdown |
